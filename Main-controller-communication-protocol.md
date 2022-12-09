@@ -67,6 +67,23 @@ The following hardware status flags may be set in hw_status_flags:
 | 2     | stafl_has_cnt1  | second pass counter present                  |
 
 ### CAN_ID_SCANER_CFG
+| Offset | Symbolic name   | Description                                 |
+|--------|-----------------|---------------------------------------------|
+| 0      | freq_band       | frequency band                              |
+| 1      | sens_lvl        | sensitivity level                           |
+| 2      | flags           | configuration flags                         |
+| 3      | sens_tune       | sensitivity tuning (%% in log scale)        |
+| 4      | fe_sel          | ferromagnetic selectivity (-100%..+100%)    |
+| 5      | tx_lvl          | tx amplitude (% to normal)                  |
+| 6      | noise_thr       | noise level above detection threshold that blocks detector (%% in log scale) |
+| 7      | reserved        | currently unused                            |
+
+The following configuration flags may be set:
+| Value | Symbolic name   | Description                                           |
+|-------|-----------------|-------------------------------------------------------|
+| 1     | scan_cfg_narrow_zone_display  | show only alert zones by led strings    |
+| 2     | scan_cfg_suppress_idle_alerts | suppress alerts if counters not crossed |
+
 ### CAN_ID_SCANER_STATUS
 ### CAN_ID_SCANER_MON
 ### CAN_ID_SCANER_CMD
