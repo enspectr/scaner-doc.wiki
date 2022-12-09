@@ -46,8 +46,8 @@ Transient statuses:
 | 4     | sta_bad_power    | low input power voltage                   |
 | 5     | sta_rx_overload  | receiver overloaded                       |
 | 6     | sta_bad_rx_coil  | bad coil wiring                           |
-| 7     | sta_pa_overcurr  | power amplifier overload                  |
-| 8     | sta_pa_overheat  | power amplifier overheat                  |
+| 8     | sta_pa_overcurr  | power amplifier overload                  |
+| 9     | sta_pa_overheat  | power amplifier overheat                  |
 | 16    | sta_bad_data     | bad data received from co-processor       |
 | 17    | sta_no_data      | no data from co-processor withing timeout |
 
