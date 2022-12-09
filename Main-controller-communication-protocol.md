@@ -16,7 +16,57 @@ Currently the following message IDs are in use:
 | CAN_ID_SCANER_MON    | 0x326 | MC -> UIC | scanner monitoring message sent periodically      |
 
 The first message type represents the command sent to the MC to change its operation mode. Other message types represent events sent by MC with fixed intervals or in case the relevant part of its state changed. Note that changes in operation mode are not persistent. The MC will fall back to default operation mode on restart or after power loss. Typically the UIC uses the following algorithm to control MC operation mode:
-1. UIC saves operation mode selected by user in non volatile memory
+1. UIC saves operation mode selected by user in non-volatile memory
 2. UIC monitors events sent by MC to observe its operation mode
 3. UIC sends commands in order to change operation mode if it detects that current mode does not match the one selected by user
 
+## Message format
+Messages are listed per message ID (see above).
+### CAN_ID_SCANER_INFO
+| Offset | Symbolic name   | Description               |
+|--------|-----------------|---------------------------|
+| 0      | model           | the model id              |
+| 1      | revision        | MC board revision         |
+| 2      | ver_maj         | main MCU version major    |
+| 3      | ver_min         | main MCU version minor    |
+| 4      | co_ver_maj      | co-proc MCU version major |
+| 5      | co_ver_min      | co-proc MCU version minor |
+| 6      | hw_status       | hardware status code      |
+| 7      | hw_status_flags | hardware status flags     |
+
+The following hardware status codes may be set in hw_status (in the order of increasing severity):
+| Value | Symbolic name   | Description               |
+|-------|-----------------|---------------------------|
+| 0     | sta_ok          | Healthy status            |
+
+Transient statuses:
+| Value | Symbolic name   | Description                                |
+|-------|------------------|-------------------------------------------|
+| 1     | sta_initializing | MC initializing                           |
+| 4     | sta_bad_power    | low input power voltage                   |
+| 5     | sta_rx_overload  | receiver overloaded                       |
+| 6     | sta_bad_rx_coil  | bad coil wiring                           |
+| 7     | sta_pa_overcurr  | power amplifier overload                  |
+| 8     | sta_pa_overheat  | power amplifier overheat                  |
+| 16    | sta_bad_data     | bad data received from co-processor       |
+| 17    | sta_no_data      | no data from co-processor withing timeout |
+
+Fatal statuses:
+| Value | Symbolic name            | Description                                  |
+|-------|--------------------------|----------------------------------------------|
+| 32    | sta_fatal_               | the first fatal status                       |
+| 40    | sta_bad_command          | bad command received                         |
+| 48    | sta_bad_config           | bad configuration received from co-processor |
+| 60    | sta_revision_mismatch_co | co-processor revision mismatch               |
+| 61    | sta_revision_mismatch    | main MCU revision mismatch                   |
+
+The following hardware status flags may be set in hw_status_flags:
+| Value | Symbolic name   | Description                                  |
+|-------|-----------------|----------------------------------------------|
+| 1     | stafl_has_cnt0  | first  pass counter present                  |
+| 2     | stafl_has_cnt1  | second pass counter present                  |
+
+### CAN_ID_SCANER_CFG
+### CAN_ID_SCANER_STATUS
+### CAN_ID_SCANER_MON
+### CAN_ID_SCANER_CMD
