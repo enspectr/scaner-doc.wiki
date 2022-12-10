@@ -67,16 +67,16 @@ The following hardware status flags may be set in hw_status_flags:
 | 2     | stafl_has_cnt1  | second pass counter present                  |
 
 ### CAN_ID_SCANER_CFG
-| Offset | Symbolic name   | Description                                 |
-|--------|-----------------|---------------------------------------------|
-| 0      | freq_band       | frequency band                              |
-| 1      | sens_lvl        | sensitivity level                           |
-| 2      | flags           | configuration flags                         |
-| 3      | sens_tune       | sensitivity tuning (%% in log scale)        |
-| 4      | fe_sel          | ferromagnetic selectivity (-100%..+100%)    |
-| 5      | tx_lvl          | tx amplitude (% to normal)                  |
-| 6      | noise_thr       | noise level above detection threshold that blocks detector (%% in log scale) |
-| 7      | reserved        | currently unused                            |
+| Offset | Symbolic name   | Value range | Default | Description                                                   |
+|--------|-----------------|-------------|---------|---------------------------------------------------------------|
+| 0      | freq_band       | 0..5        | 0       | frequency band                                                |
+| 1      | sens_lvl        | 0..4        | 2       | sensitivity level (0-lowest, 4-highest sensitivity)           |
+| 2      | flags           | see below   | 0       | configuration flags                                           |
+| 3      | sens_tune       | -128..127   | 0       | sensitivity tuning (-128 - lowest, 127 - highest sensitivity) |
+| 4      | fe_sel          | -128..127   | 0       | ferromagnetic selectivity (negative values suppress ferromagnetic materials detection, positive - suppress non-ferromagnetic materials detection) |
+| 5      | tx_lvl          | 1..255      | 100     | tx amplitude (% to normal)                                    |
+| 6      | noise_thr       | 0..255      | 200     | noise level above detection threshold that blocks detector    |
+| 7      | reserved        |             |         | currently unused                                              |
 
 The following configuration flags may be set:
 | Value | Symbolic name   | Description                                           |
