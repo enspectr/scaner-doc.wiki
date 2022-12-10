@@ -125,4 +125,4 @@ The alert_zones and active_zones 16 bit fields represent bitmaps of detection zo
 | 0      | cmd             | command code                     |
 | 1..7   | payload         | command payload                  |
 
-Currently the only command code implemented is scan_cmd_setup = 1. It is used to change scaner configuration. The corresponding payload contains the same 7 bytes as CAN_ID_SCANER_CFG message except the reserved field. The MC does not confirm new config acceptance. It just start to report new configuration in its CAN_ID_SCANER_CFG messages.
+Currently the only command code implemented is scan_cmd_setup = 1. It is used to change scaner configuration. The corresponding payload contains the same 7 bytes as CAN_ID_SCANER_CFG message except the reserved field. The MC does not confirm new config acceptance. It just starts to report new configuration in its CAN_ID_SCANER_CFG messages.
