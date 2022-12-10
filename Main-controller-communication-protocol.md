@@ -63,7 +63,7 @@ Fatal statuses:
 The following hardware status flags may be set in hw_status_flags:
 | Value | Symbolic name   | Description                                  |
 |-------|-----------------|----------------------------------------------|
-| 1     | stafl_has_cnt0  | first  pass counter present                  |
+| 1     | stafl_has_cnt0  | first pass counter present                   |
 | 2     | stafl_has_cnt1  | second pass counter present                  |
 
 ### CAN_ID_SCANER_CFG
@@ -85,5 +85,38 @@ The following configuration flags may be set:
 | 2     | scan_cfg_suppress_idle_alerts | suppress alerts if counters not crossed |
 
 ### CAN_ID_SCANER_STATUS
+| Offset | Symbolic name   | Description                                               |
+|--------|-----------------|-----------------------------------------------------------|
+| 0      | status          | scaner status code                                        |
+| 1      | signal_lvl      | signal level in 0..255 scale                              |
+| 2      | noise_lvl       | noise  level in 0..255 scale                              |
+| 3      | pass_count      | two 4 bit counters for front and back pass count combined |   
+| 4..5   | alert_zones     | alerting zones bitmap                                     |
+| 6..7   | active_zones    | active zones bitmap                                       |
+
+The following status codes may be set in status field:
+| Value | Symbolic name           | Description                             |
+|-------|-------------------------|-----------------------------------------|
+| 0     | scan_status_not_started | not yet started                         |
+| 1     | scan_status_ready       | ready for detection                     |
+| 2     | scan_status_alerting    | alerting                                |
+| 3     | scan_status_occupied    | passage counter beam is blocked         |
+| 4     | scan_status_noisy       | too much noise                          |
+| 5     | scan_status_suspended   | detection suspended (currently unused)  |
+| 14    | scan_status_err         | error (code in hw_status)               |
+| 15    | scan_status_err_fatal   | fatal error (code in hw_status)         |
+
+The pass_count field consists of two 4 bit fields representing passage counts in two directions. If UIC needs to maintain full passage count it have to monitor scaner status messages in order to detect 4 bit counters overflow and advance its own counter accordingly. Note that MC does not save passage counters in non-volatile memory. So they are reset to 0 on power up. On the other hand UIC may save ts own counter in non-volatile memory if necessary.
+
+The alert_zones and active_zones 16 bit fields represent bitmaps of detection zones where the signal exceeding noise threshold was detected. There are 10 zones in total. The first zone represented by low order bit of bitmap corresponds to the physically topmost detection zone. The active_zones bitmap represents all zones where the signal was detected. The alert_zones bitmap contains only the most important active zones selected by heuristic algorithm considering relative signal strength of the active zones.
+
 ### CAN_ID_SCANER_MON
+| Offset | Symbolic name   | Description                      |
+|--------|-----------------|----------------------------------|
+| 0..1   | inp_volt        | power input voltage (mV)         |
+| 2..3   | inp_curr        | power input current (mA)         |
+| 4..5   | mcu_volt        | MCU voltage (mV)                 |
+| 6      | mcu_temp        | MCU temperature (C)              |
+| 7      | amp_temp        | power amplifier temperature (C)  |
+
 ### CAN_ID_SCANER_CMD
