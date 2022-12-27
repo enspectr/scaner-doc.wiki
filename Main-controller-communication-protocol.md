@@ -55,6 +55,7 @@ Fatal statuses:
 | Value | Symbolic name            | Description                                  |
 |-------|--------------------------|----------------------------------------------|
 | 32    | sta_fatal_               | the first fatal status                       |
+| 36    | sta_bad_counter          | bad passage counter                          |
 | 40    | sta_bad_command          | bad command received                         |
 | 48    | sta_bad_config           | bad configuration received from co-processor |
 | 60    | sta_revision_mismatch_co | co-processor revision mismatch               |
